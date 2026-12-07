@@ -66,6 +66,38 @@ export function getIconHostname(uri: string | undefined): string | null {
   }
 }
 
+/**
+ * An otpauth:// URI that authenticator apps (Google Authenticator, Aegis, …) can
+ * scan to set up the code, or null if the value cannot be turned into one.
+ * Bitwarden stores either a full otpauth:// URI (used as is), a steam:// secret
+ * (not supported by standard apps) or a bare base32 secret, which gets
+ * Bitwarden's defaults: SHA1, 6 digits, 30 seconds (also the URI defaults).
+ */
+export function getTotpUri(
+  totp: string | undefined,
+  issuer: string,
+  account: string | undefined
+): string | null {
+  const value = totp?.trim();
+  if (!value) return null;
+
+  if (/^otpauth:\/\//i.test(value)) return value;
+  if (/^steam:\/\//i.test(value)) return null;
+
+  const secret = value.replace(/[\s-]/g, '').replace(/=+$/, '').toUpperCase();
+  if (!/^[A-Z2-7]+$/.test(secret)) return null;
+
+  // Issuer and account must not contain a colon, it separates them in the label
+  const clean = (text: string) => text.replace(/:/g, '').trim();
+  const issuerName = clean(issuer);
+  const label = [issuerName, clean(account ?? '')].filter(Boolean).join(':');
+  // encodeURIComponent rather than URLSearchParams: some apps show a "+" for a space literally
+  const query =
+    `secret=${secret}` + (issuerName ? `&issuer=${encodeURIComponent(issuerName)}` : '');
+
+  return `otpauth://totp/${encodeURIComponent(label).replace(/%3A/g, ':')}?${query}`;
+}
+
 export function parseJson(text: string): VaultData {
   let parsed: unknown;
 

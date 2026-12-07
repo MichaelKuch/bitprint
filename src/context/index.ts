@@ -73,6 +73,7 @@ export const initialContext: AppState = {
     username: true,
     password: true,
     totp: true,
+    authenticator: true, // TOTP setup QR code for authenticator apps
     uris: true,
     notes: true,
     fields: true,
