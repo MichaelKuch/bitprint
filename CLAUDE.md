@@ -11,7 +11,7 @@ Stack: React 19 + TypeScript (strict), Vite 8, Tailwind CSS v4 via `@tailwindcss
 ## Commands
 
 ```
-npm start            # dev server on http://localhost:3000 (alias: npm run dev)
+npm start            # dev server on https://localhost:3000 (alias: npm run dev)
 npm run build        # tsc --noEmit, then vite build → dist/
 npm run build:single # same, as one self-contained dist-single/index.html
 npm run typecheck    # type-check only

@@ -22,7 +22,7 @@ $ npm install
 $ npm start
 ```
 
-Navigate to http://localhost:3000.
+Navigate to https://localhost:3000.
 
 ### How do I get my vault export?
 
@@ -34,12 +34,12 @@ This file contains all of your passwords and secrets, and could be jeopardized b
 
 **Start development server**
 
-- **Client:** http://localhost:3000
+- **Client:** https://localhost:3000
 
 Commands:
 
 ```
-npm start            # dev server on http://localhost:3000 (alias: npm run dev)
+npm start            # dev server on https://localhost:3000 (alias: npm run dev)
 npm run build        # tsc --noEmit, then vite build → dist/
 npm run build:single # same, as one self-contained dist-single/index.html
 npm run typecheck    # type-check only

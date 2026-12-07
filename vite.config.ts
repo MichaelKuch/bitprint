@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import basicSsl from '@vitejs/plugin-basic-ssl';
 import tailwindcss from '@tailwindcss/vite';
 import svgr from 'vite-plugin-svgr';
 
@@ -128,6 +129,9 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       svgr(), // import Icon from "./icon.svg?react"
+      // HTTPS for the dev and preview servers, with a self-signed certificate
+      // (the browser warns about it once). Not used by builds.
+      basicSsl(),
       single ? singleFile() : csp()
     ],
 
