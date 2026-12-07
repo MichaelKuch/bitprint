@@ -2,7 +2,7 @@ import { Component, type ContextType } from 'react';
 import classNames from 'classnames';
 
 import Context, { type VaultItem } from '../context';
-import { folderKey, getIconHostname } from '../vault';
+import { folderKey, getIconHostname, getTotpUri } from '../vault';
 
 import FrownOpenIcon from '../assets/frown-open.svg?react';
 import PrintIcon from '../assets/print.svg?react';
@@ -122,6 +122,9 @@ export default class Print extends Component {
 
                 const iconHostname = getIconHostname(login?.uris?.[0]?.uri);
                 const qrValue = dataToPrint['qrcodes'] ? this.getQrValue(item) : null;
+                const totpUri = dataToPrint['authenticator']
+                  ? getTotpUri(login?.totp, name, login?.username)
+                  : null;
 
                 return (
                   <li
@@ -177,6 +180,12 @@ export default class Print extends Component {
                             >
                               <span className="text-gray-500">T – </span>
                               <span>{login.totp}</span>
+                            </div>
+                          )}
+                          {totpUri && (
+                            <div className="px-4 py-2 border-t border-gray-400 flex items-center gap-4 font-sans text-sm text-gray-500">
+                              <QrCode key={totpUri} value={totpUri} size={100} />
+                              <span>Scan with an authenticator app to set up 2FA codes</span>
                             </div>
                           )}
                           {login.uris &&
